@@ -18,6 +18,12 @@ User ──< Project ──< Task
 
 ---
 
+# Architecture & Request Lifecycle
+
+This diagram illustrates the **Layered N-Tier Architecture** and the complete **Request Lifecycle** of TaskFlow.
+
+![TaskFlow Architecture and Request Lifecycle](https://raw.githubusercontent.com/neeraj-ch7/TaskFlow/main/Flow.png)
+
 ## 2. Data Model (SQL Schema)
 
 ```sql
