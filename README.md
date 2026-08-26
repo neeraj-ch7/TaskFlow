@@ -16,8 +16,6 @@ User ──< Project ──< Task
 - A **Project** has many **Tasks**
 - A **Task** belongs to one Project (and indirectly, one User)
 
-This gives you real foreign-key relationships — not just flat, isolated CRUD — which is exactly what makes the project worth putting on a resume.
-
 ---
 
 ## 2. Data Model (SQL Schema)
@@ -54,7 +52,7 @@ CREATE TABLE tasks (
 );
 ```
 
-**Why this matters for your resume bullets:** `ON DELETE CASCADE` and `FOREIGN KEY` constraints are what "integrating SQL for persistent storage" actually looks like in practice — not just storing rows, but enforcing relational integrity at the database level.
+
 
 ---
 
@@ -317,8 +315,6 @@ app.use(require('./middleware/notFound'));   // catches unmatched routes → 404
 app.use(require('./middleware/errorHandler')); // catches everything thrown via next(err)
 ```
 
----
-
 ## 6. HTTP Status Codes Cheat Sheet (What You Should Actually Use)
 
 | Situation | Status Code |
@@ -334,28 +330,6 @@ app.use(require('./middleware/errorHandler')); // catches everything thrown via 
 | Unprocessable input (semantically wrong) | 422 |
 | Unhandled server error | 500 |
 
----
-
-## 7. Git Workflow (For the "Version Control" Bullet)
-
-A realistic, defensible commit history — not one giant commit:
-
-```
-1. chore: initialize project, add express + better-sqlite3
-2. feat: add db schema and connection setup
-3. feat: implement user model + CRUD routes
-4. feat: implement project model + CRUD routes
-5. feat: implement task model + CRUD routes
-6. feat: add request validation middleware (zod)
-7. feat: add centralized error handling
-8. test: add supertest integration tests for tasks endpoint
-9. docs: add README with API documentation and setup instructions
-10. refactor: extract business logic into service layer
-```
-
-Use feature branches (`feat/task-crud`) and merge via PR even solo — it gives you a realistic Git history to show.
-
----
 
 ## 8. Testing It Yourself (Manual Workflow)
 
@@ -381,25 +355,3 @@ curl -X POST localhost:3000/api/projects/999/tasks -H "Content-Type: application
   -d '{"title":"Ghost task"}'
 ```
 
----
-
-## 9. What You Can Say in an Interview
-
-- *"I structured it in layers — routes, controllers, services, models — so business logic never leaks into the HTTP layer, and data access never leaks into business logic."*
-- *"I used a custom `ApiError` class so I could throw errors from any layer and have them caught by one centralized error-handling middleware, instead of writing try/catch blocks with duplicated error-formatting logic everywhere."*
-- *"I enforced referential integrity at the database level with foreign keys and cascading deletes, rather than only in application code."*
-- *"Validation happens before the controller runs, using Zod schemas, so invalid requests never reach business logic."*
-
----
-
-## 10. Suggested Build Order (So You Don't Get Stuck)
-
-1. DB schema + connection (`config/db.js`)
-2. Users CRUD (simplest, no relations)
-3. Projects CRUD (introduces one foreign key)
-4. Tasks CRUD (introduces nested routes + second foreign key)
-5. Validation middleware
-6. Centralized error handling
-7. Manual testing with curl/Postman
-8. (Optional) Supertest integration tests
-9. README + push to GitHub with clean commit history
